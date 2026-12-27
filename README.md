@@ -65,3 +65,9 @@ Contributions are welcome — feel free to open an issue, submit a pull request 
 
 If you find this project useful, please give it a ⭐ to show your support!
 
+
+## Exit status
+
+A matching hash exits with status 0. If no hash type matches, the command
+exits with status 1. In JSON mode it still prints the input and an empty
+`hashes` array. Invalid command-line arguments exit with status 2.

@@ -53,7 +53,7 @@ impl From<&HashInfo> for JsonHashDebug {
     }
 }
 
-fn main() {
+fn main() -> std::process::ExitCode {
     let cli = Cli::parse();
     let hash_input = cli.hash.trim();
 
@@ -77,7 +77,7 @@ fn main() {
     } else {
         if matches.is_empty() {
             println!("{}", "No matches found.".red().bold());
-            return;
+            return std::process::ExitCode::from(1);
         }
 
         println!("{} {}", "Analyzing hash:".bold(), hash_input.cyan());
@@ -96,5 +96,10 @@ fn main() {
                 println!("     John Format:  {}", john.blue());
             }
         }
+    }
+    if matches.is_empty() {
+        std::process::ExitCode::from(1)
+    } else {
+        std::process::ExitCode::SUCCESS
     }
 }
